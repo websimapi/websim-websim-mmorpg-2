@@ -1,0 +1,114 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #1a1a1a;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+canvas {
+    display: block;
+    image-rendering: pixelated; /* Retro look */
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through to canvas/joystick */
+}
+
+#debug-info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    text-shadow: 1px 1px 2px black;
+}
+
+#player-count {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #4ade80;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px black;
+}
+
+#chat-container {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    width: 300px;
+    max-width: 80%;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#chat-messages {
+    height: 150px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    mask-image: linear-gradient(to bottom, transparent, black 20%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%);
+}
+
+.chat-msg {
+    color: white;
+    font-size: 14px;
+    text-shadow: 1px 1px 2px black;
+    margin: 2px 0;
+    word-wrap: break-word;
+}
+
+.chat-msg .name {
+    font-weight: bold;
+    color: #60a5fa;
+    margin-right: 5px;
+}
+
+#chat-input {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    padding: 8px;
+    color: white;
+    outline: none;
+}
+
+#mobile-controls {
+    position: absolute;
+    bottom: 50px;
+    right: 50px;
+    width: 100px;
+    height: 100px;
+    pointer-events: auto;
+    display: none; /* Shown via JS if mobile */
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
